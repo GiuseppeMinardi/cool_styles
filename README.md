@@ -16,6 +16,8 @@ uv add cool-styles
 
 ## Usage
 
+### Quick Start
+
 ```python
 import matplotlib.pyplot as plt
 import numpy as np
@@ -24,8 +26,11 @@ import cool_styles
 # Inspect all available styles
 print(cool_styles.available_styles)
 
-# Apply a style
-plt.style.use(cool_styles.nordicnight)
+# Apply globally by name (with optional scaling preset & overrides)
+cool_styles.use("nordicnight", preset="talk")  # paper | notebook | talk | poster
+
+# Or use Matplotlib's native style registry directly
+plt.style.use("cool_styles.nordicnight")
 
 # Create your plot
 x = np.linspace(0, 10, 100)
@@ -37,6 +42,26 @@ ax.set_title("Trigonometric Functions")
 ax.set_xlabel("x")
 ax.set_ylabel("y")
 plt.show()
+```
+
+### Scoped Context, Palettes, Colormaps & Previews
+
+```python
+import cool_styles
+
+# Temporarily apply a style with overrides
+with cool_styles.context("editorial", scale=1.2, grid=False, figsize=(8, 4.5)):
+    ...
+
+# Extract hex palettes, colormaps, or theme tokens (works great with Seaborn/Plotly too)
+colors = cool_styles.palette("okabeclean")          # ['#0072b2', '#d55e00', ...]
+colors_8 = cool_styles.palette("okabeclean", n=8)   # cycles/slices to exact length
+cmap = cool_styles.cmap("terracotta")               # LinearSegmentedColormap
+tokens = cool_styles.theme_colors("nordicnight")    # background, text, grid, palette
+
+# Interactive previews in notebooks or scripts
+cool_styles.preview("nordicnight", show=True)
+cool_styles.show_all(show=True)
 ```
 
 ## Available Styles

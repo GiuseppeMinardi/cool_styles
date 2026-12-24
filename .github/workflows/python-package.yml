@@ -30,6 +30,9 @@ jobs:
       - name: Run pytest
         run: uv run pytest -v
 
+      - name: Build Sphinx docs
+        run: uv run sphinx-build -W -b html docs/source docs/build/html
+
   check_version:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: test

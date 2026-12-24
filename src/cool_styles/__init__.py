@@ -1,5 +1,17 @@
 from pathlib import Path
 
+from cool_styles._api import (
+    CONTEXT_SCALES,
+    cmap,
+    context,
+    get_style_path,
+    palette,
+    register,
+    theme_colors,
+    use,
+)
+from cool_styles._preview import preview, show_all
+
 
 def _style_path(name: str) -> Path:
     """Return the absolute Path to a style file inside the package."""
@@ -25,18 +37,31 @@ sealight: str = _style_path("sealight.mplstyle").as_posix()
 synthdark: str = _style_path("synthdark.mplstyle").as_posix()
 terracotta: str = _style_path("terracotta.mplstyle").as_posix()
 
+# Register all bundled styles with Matplotlib (e.g. plt.style.use("cool_styles.nordicnight"))
+register()
+
 __all__ = [
+    "CONTEXT_SCALES",
     "available_styles",
     "charcoal",
+    "cmap",
     "coastalarvest",
+    "context",
     "editorial",
     "forestdark",
     "forestlight",
+    "get_style_path",
     "goldenpeachy",
     "ivorygrid",
     "nordicnight",
     "okabeclean",
+    "palette",
+    "preview",
+    "register",
     "sealight",
+    "show_all",
     "synthdark",
     "terracotta",
+    "theme_colors",
+    "use",
 ]

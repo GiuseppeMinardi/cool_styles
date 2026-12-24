@@ -1,6 +1,6 @@
 [project]
 name = "cool_styles"
-version = "0.4.0"
+version = "0.5.0"
 description = "A package containing a collection of cool matplotlib styles"
 license = { text = "MIT" }
 authors = [
@@ -8,6 +8,30 @@ authors = [
 ]
 readme = "README.md"
 requires-python = ">=3.11"
+keywords = [
+    "matplotlib",
+    "styles",
+    "themes",
+    "plotting",
+    "visualization",
+    "data-science",
+    "charts",
+    "colorblind",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Matplotlib",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Typing :: Typed",
+]
 dependencies = [
     "matplotlib>=3.8.0",
 ]
@@ -15,12 +39,18 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/GiuseppeMinardi/cool_styles"
 Repository = "https://github.com/GiuseppeMinardi/cool_styles"
+Documentation = "https://giuseppeminardi.github.io/cool_styles/"
+Issues = "https://github.com/GiuseppeMinardi/cool_styles/issues"
 
 [dependency-groups]
 dev = [
     "numpy>=2.3.2",
     "pytest>=8.4.1",
     "ruff>=0.12.0",
+]
+docs = [
+    "furo>=2024.8.6",
+    "sphinx>=8.0.0",
 ]
 
 [build-system]
