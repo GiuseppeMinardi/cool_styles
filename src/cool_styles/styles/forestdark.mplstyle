@@ -12,7 +12,7 @@ figure.facecolor             : 1f1f1c       # Dark background color
 # =============================================================================
 # FONT AND TEXT SETTINGS
 # =============================================================================
-font.size                    : medium       # Base font size
+font.size                    : 10.0         # Base font size
 text.color                   : c2c5aa       # Forest brown text color
 axes.titlecolor              : c2c5aa
 figure.titleweight           : bold  
@@ -49,8 +49,11 @@ grid.alpha                   : 0.5          # Semi-transparent gridlines
 # LEGEND SETTINGS
 # =============================================================================
 legend.frameon               : True         # Draw legend on background patch
-legend.framealpha            : 0.8          # Legend patch transparency
+legend.facecolor             : 292925       # Subtle elevated dark legend box
+legend.edgecolor             : 6b6e5f       # Dark forest legend border
+legend.framealpha            : 0.85         # Legend patch transparency
 legend.fancybox              : True         # Rounded legend corners
+legend.loc                   : best         # Optimal legend placement
 legend.columnspacing         : 1.5          # Better spacing in multi-column legends
 
 

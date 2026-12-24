@@ -13,6 +13,7 @@ figure.constrained_layout.use: True         # Automatic layout optimization
 # FONT AND TEXT SETTINGS  
 # =============================================================================
 text.color                   : 2a2a2a      # Softer than pure black for better readability
+font.size                    : 10.0        # Base font size
 axes.labelcolor              : 2a2a2a      # Consistent text color for labels
 axes.titlecolor              : 2a2a2a
 figure.titleweight           : bold  
@@ -62,7 +63,7 @@ lines.linewidth              : 2            # Thicker lines for visibility
 # =============================================================================
 # LEGEND SETTINGS
 # =============================================================================
-legend.frameon               : True         # No frame around legend
+legend.frameon               : True         # Draw frame around legend
 legend.framealpha            : 0.8          # Legend patch transparency
 legend.fancybox              : True         # Rounded legend corners
 legend.loc                   : best         # Optimal legend placement
@@ -80,4 +81,4 @@ hist.bins                    : sqrt         # Optimal bin calculation for histog
 # =============================================================================
 savefig.format               : png          # High-quality default format
 savefig.transparent          : False        # Solid background by default
-savefig.dpi                  : 320          # Maximum resolution for saved images
+savefig.dpi                  : 300          # High resolution for saved images

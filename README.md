@@ -1,97 +1,144 @@
 # Cool Styles for Matplotlib
 
-A collection of carefully crafted, visually appealing matplotlib styles for your data visualization needs.
+A collection of carefully crafted, WCAG-checked, visually appealing Matplotlib styles for data visualization, reports, papers, and presentations.
 
 ## Installation
 
-At the moment the package is not yet on pypi.
-// ```bash
-// pip install cool_styles
+```bash
+pip install cool-styles
+```
+
+Or with `uv`:
+
+```bash
+uv add cool-styles
+```
 
 ## Usage
 
 ```python
 import matplotlib.pyplot as plt
-import cool_styles
 import numpy as np
+import cool_styles
+
+# Inspect all available styles
+print(cool_styles.available_styles)
 
 # Apply a style
-plt.style.use(cool_styles.sealight)
+plt.style.use(cool_styles.nordicnight)
 
 # Create your plot
 x = np.linspace(0, 10, 100)
 fig, ax = plt.subplots()
-ax.plot(x, np.sin(x), label='Sin(x)')
-ax.plot(x, np.cos(x), label='Cos(x)')
+ax.plot(x, np.sin(x), label="Sin(x)")
+ax.plot(x, np.cos(x), label="Cos(x)")
 ax.legend()
-ax.set_title('Trigonometric Functions')
-ax.set_xlabel('x')
-ax.set_ylabel('y')
-fig.show()
+ax.set_title("Trigonometric Functions")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+plt.show()
 ```
 
 ## Available Styles
 
-### Sea Light
+### Light Themes
 
-A light ocean-inspired theme with varying shades of blue. Features a clean, minimal design with a light background and deep blue text. The color palette consists of different blue hues, making it perfect for water-related data, financial visualizations, or any professional presentation.
+#### Sea Light (`cool_styles.sealight`)
+
+A light ocean-inspired theme with varying shades of blue. Features a clean, minimal design with a light background and deep blue text—great for financial visualizations, hydrology, or clean professional decks.
 
 ![Sea Light](test_images/sealight.png)
 
-### Coastal Harvest
+#### Coastal Harvest (`cool_styles.coastalarvest`)
 
-A warm, sophisticated color palette inspired by autumn harbors and coastal towns. This style combines deep navy, burnt orange, golden yellow, sage green, and teal green for a balanced, natural look. Ideal for seasonal data, environmental sciences, or any visualization that benefits from a warm, natural color scheme.
+A warm, sophisticated color palette inspired by autumn harbors and coastal towns, combining burnt orange, deep navy, golden yellow, sage green, and teal.
 
 ![Coastal Harvest](test_images/coastalarvest.png)
 
-### Charcoal
+#### Charcoal (`cool_styles.charcoal`)
 
-A bold, modern style with high contrast and clean lines. Features a versatile color palette that includes teal, orange, and yellow accents. Perfect for presentations, reports, and visualizations that need to make a strong visual impact.
+A bold, modern style with high contrast and clean lines, pairing dark slate with orange, teal, plum, and gold accents.
 
 ![Charcoal](test_images/charcoal.png)
 
-### Forest Dark
+#### Forest Light (`cool_styles.forestlight`)
 
-A dark woodland-inspired theme with earthy tones and muted contrast. Uses a dark background with forest brown text and an earthy color palette. Excellent for night mode applications, environmental data, or creating a calm visual experience with reduced eye strain.
-
-![Forest Dark](test_images/forestdark.png)
-
-### Forest Light
-
-A light woodland-inspired theme with natural earthy tones. Uses a light parchment background with forest green text and a natural color palette. Great for environmental sciences, agricultural data, or any visualization that benefits from an organic, natural aesthetic.
+A light woodland-inspired theme with natural earthy tones on a warm parchment background.
 
 ![Forest Light](test_images/forestlight.png)
 
-### Ivory Grid
+#### Golden Peachy (`cool_styles.goldenpeachy`)
 
-A dark theme with prominent grid lines and vibrant color accents. The dark background makes the colorful data elements pop while maintaining readability with light text and grid lines. Perfect for complex visualizations where data clarity against a dark background is preferred.
-
-![Ivory Grid](test_images/ivorygrid.png)
-
-### Golden Peachy
-
-A light theme with warm organce tones. Perfect as a standard theme for your presentations.
+A warm light theme with sage, golden amber, peach coral, and deep burgundy tones for presentations and reports.
 
 ![Golden Peachy](test_images/goldenpeachy.png)
 
+#### Editorial (`cool_styles.editorial`)
+
+A warm newsprint-inspired style modeled on modern financial and data journalism, pairing crisp ink typography with crimson, cobalt, deep teal, and ochre accents.
+
+![Editorial](test_images/editorial.png)
+
+#### Okabe Clean (`cool_styles.okabeclean`)
+
+A publication-ready, colorblind-safe theme built on the Okabe-Ito qualitative palette and `cividis` colormap for papers and technical reports.
+
+![Okabe Clean](test_images/okabeclean.png)
+
+#### Terracotta (`cool_styles.terracotta`)
+
+A warm Mediterranean clay-and-ink palette on a soft sand background with strong contrast across all series.
+
+![Terracotta](test_images/terracotta.png)
+
+### Dark Themes
+
+#### Forest Dark (`cool_styles.forestdark`)
+
+A dark woodland-inspired theme with earthy tones and calm, low-glare contrast.
+
+![Forest Dark](test_images/forestdark.png)
+
+#### Ivory Grid (`cool_styles.ivorygrid`)
+
+A dark slate theme with warm ivory typography, prominent dashed grid lines, and vibrant coral/teal/cyan accents.
+
+![Ivory Grid](test_images/ivorygrid.png)
+
+#### Nordic Night (`cool_styles.nordicnight`)
+
+A crisp, cool dark slate theme designed for notebooks, dashboards, and low-light viewing.
+
+![Nordic Night](test_images/nordicnight.png)
+
+#### Synth Dark (`cool_styles.synthdark`)
+
+A vibrant neon-on-obsidian dark theme with high-contrast aqua, magenta, electric yellow, and violet accents for presentations and ML visualizations.
+
+![Synth Dark](test_images/synthdark.png)
+
 ## Features
 
-- Golden ratio inspired figure proportions for aesthetically pleasing visualizations
-- High DPI settings for crisp rendering
-- Carefully selected color palettes for data clarity and visual appeal
-- Consistent design elements across all styles
-- Optimized for both screen display and print output
-- Compatible with various plot types (line plots, scatter plots, histograms, etc.)
+- Golden-ratio inspired figure proportions (`9.71 x 6`)
+- High DPI defaults (`150` display, `300` savefig) for crisp rendering
+- Automated WCAG AA legibility and style completeness checks in CI
+- Consistent layout, grid, spine, and legend styling across all themes
+- Includes colorblind-safe (`okabeclean`), editorial (`editorial`), and full dark-mode options
 
 ## Requirements
 
 - Python ≥ 3.11
-- matplotlib ≥ 3.10.5
+- matplotlib ≥ 3.8.0
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! To add a new style:
+
+1. Create `<name>.mplstyle` under `src/cool_styles/styles/`.
+2. Export it in `src/cool_styles/__init__.py`.
+3. Run `uv run pytest` and `uv run ruff check src tests`.
+4. Regenerate preview images with `uv run python tests/test_styles.py`.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

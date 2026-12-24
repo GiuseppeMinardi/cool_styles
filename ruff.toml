@@ -13,11 +13,10 @@ select = [
     "N",    # pep8-naming
     "SIM",
     "Q",
-    "E305",
-    "C90"
+    "C90",
 ]
 ignore = [
-    "E501"  # Line too long (handled by line-length setting)
+    "E501",  # Line too long (handled by line-length setting)
 ]
 exclude = [
     ".bzr",
@@ -42,7 +41,7 @@ exclude = [
     "node_modules",
     "venv",
     "data/",
-    "notebooks/archive/"
+    "notebooks/archive/",
 ]
 
 [lint.pydocstyle]
@@ -52,7 +51,7 @@ convention = "numpy"
 "__init__.py" = [
     "F401",
     "F403",
-    "D104"
+    "D104",
 ]
 "tests/**" = [
     "S101",
@@ -66,27 +65,27 @@ convention = "numpy"
 "scripts/**" = [
     "T201",
     "S101",
-    "PLR2004"
+    "PLR2004",
 ]
 "explore/**" = [
     "T201",
     "S101",
     "PLR2004",
-    "B018"
+    "B018",
 ]
 
-[isort]
-known-first-party = ["src"]
+[lint.isort]
+known-first-party = ["cool_styles"]
 section-order = [
     "future",
     "standard-library",
     "third-party",
     "data-science",
     "first-party",
-    "local-folder"
+    "local-folder",
 ]
 
-[isort.sections]
+[lint.isort.sections]
 "data-science" = [
     "numpy",
     "pandas",
@@ -101,14 +100,10 @@ section-order = [
     "catboost",
     "tensorflow",
     "torch",
-    "transformers"
-]
-"visualization" = [
-    "matplotlib.pyplot",
-    "seaborn"
+    "transformers",
 ]
 
-[flake8-import-conventions.aliases]
+[lint.flake8-import-conventions.aliases]
 "matplotlib.pyplot" = "plt"
 "numpy" = "np"
 "pandas" = "pd"

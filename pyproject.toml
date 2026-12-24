@@ -1,21 +1,26 @@
 [project]
 name = "cool_styles"
-version = "0.3.0"
-description = "A package contaiing a collection of cool matplotlib styles"
-
+version = "0.4.0"
+description = "A package containing a collection of cool matplotlib styles"
+license = { text = "MIT" }
 authors = [
-    {name="Giuseppe Minardi"}
+    { name = "Giuseppe Minardi" },
 ]
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "matplotlib>=3.10.5",
+    "matplotlib>=3.8.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/GiuseppeMinardi/cool_styles"
+Repository = "https://github.com/GiuseppeMinardi/cool_styles"
 
 [dependency-groups]
 dev = [
     "numpy>=2.3.2",
     "pytest>=8.4.1",
+    "ruff>=0.12.0",
 ]
 
 [build-system]

@@ -11,7 +11,7 @@ figure.constrained_layout.use: True         # Automatic layout optimization
 # =============================================================================
 # FONT AND TEXT SETTINGS
 # =============================================================================
-font.size                    : medium       # Base font size
+font.size                    : 10.0         # Base font size
 text.color                   : 023e8a       # Deep blue text color
 axes.titlecolor              : 023e8a
 figure.titleweight           : bold  
@@ -45,7 +45,7 @@ grid.alpha                   : 0.5          # Semi-transparent gridlines
 # =============================================================================
 # LEGEND SETTINGS
 # =============================================================================
-legend.frameon               : True         # No frame around legend
+legend.frameon               : True         # Draw frame around legend
 legend.framealpha            : 0.8          # Legend patch transparency
 legend.fancybox              : True         # Rounded legend corners
 legend.loc                   : best         # Optimal legend placement

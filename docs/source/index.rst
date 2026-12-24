@@ -1,17 +1,27 @@
-.. cool_styles documentation master file, created by
-   sphinx-quickstart on Wed Aug 13 22:57:26 2025.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
-
 cool_styles documentation
 =========================
 
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
+A collection of WCAG-checked, visually appealing Matplotlib styles for data
+visualization, reports, papers, and presentations.
 
+Installation
+------------
+
+.. code-block:: bash
+
+   pip install cool-styles
+
+Usage
+-----
+
+.. code-block:: python
+
+   import matplotlib.pyplot as plt
+   import cool_styles
+
+   print(cool_styles.available_styles)
+   plt.style.use(cool_styles.nordicnight)
 
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
-

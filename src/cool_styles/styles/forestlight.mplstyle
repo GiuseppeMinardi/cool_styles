@@ -12,7 +12,7 @@ figure.facecolor             : f3f2ed       # Light parchment background color
 # =============================================================================
 # FONT AND TEXT SETTINGS
 # =============================================================================
-font.size                    : medium       # Base font size
+font.size                    : 10.0         # Base font size
 text.color                   : 333d29       # Forest green text color
 axes.titlecolor              : 333d29
 figure.titleweight           : bold  
@@ -47,7 +47,7 @@ grid.alpha                   : 0.5          # Semi-transparent for subtlety
 # =============================================================================
 # LEGEND SETTINGS
 # =============================================================================
-legend.frameon               : True         # No frame around legend
+legend.frameon               : True         # Draw frame around legend
 legend.framealpha            : 0.8          # Legend patch transparency
 legend.fancybox              : True         # Rounded legend corners
 legend.loc                   : best         # Optimal legend placement

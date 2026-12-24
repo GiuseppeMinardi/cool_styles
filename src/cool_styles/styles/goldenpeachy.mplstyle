@@ -1,5 +1,5 @@
-# Charcoal matplotlib style
-# A bold, modern style with high contrast and clean lines
+# Golden Peachy matplotlib style
+# A light, warm theme with sage, golden amber, peach coral, and deep burgundy accents
 
 # =============================================================================
 # FIGURE SETTINGS
@@ -11,10 +11,11 @@ figure.constrained_layout.use: True         # Automatic layout optimization
 # =============================================================================
 # FONT AND TEXT SETTINGS
 # =============================================================================
-font.size                    : medium       # Base font size
-text.color                   : black        
-axes.titlecolor              : black 
-figure.titleweight           : bold  
+font.size                    : 10.0         # Base font size
+text.color                   : 2B2123       # Deep warm charcoal text
+axes.titlecolor              : 2B2123       # Deep warm charcoal title
+axes.labelcolor              : 2B2123       # Consistent label color
+figure.titleweight           : bold
 
 # =============================================================================
 # AXES AND SPINES
@@ -22,11 +23,14 @@ figure.titleweight           : bold
 axes.axisbelow               : True         # Grid lines behind data
 axes.spines.top              : False        # Clean, minimal appearance
 axes.spines.right            : False        # Remove unnecessary chart junk
+axes.edgecolor               : 5C4A4D       # Warm muted spine color
+xtick.color                  : 5C4A4D       # Warm muted tick color
+ytick.color                  : 5C4A4D       # Warm muted tick color
 
 # =============================================================================
 # COLOR PALETTE
 # =============================================================================
-axes.prop_cycle              : cycler('color', ["c9cba3","ffe1a8","e26d5c","723d46","472d30"])
+axes.prop_cycle              : cycler('color', ['8E9463', 'E09F3E', 'D95D4A', '723D46', '472D30'])
 
 # =============================================================================
 # GRID SETTINGS
@@ -42,16 +46,14 @@ axes.grid.which              : both         # Show both major and minor gridline
 # =============================================================================
 lines.linewidth              : 2            # Thicker lines for visibility
 
-
 # =============================================================================
 # LEGEND SETTINGS
 # =============================================================================
-legend.frameon               : True         # No frame around legend
+legend.frameon               : True         # Draw frame around legend
 legend.framealpha            : 0.8          # Legend patch transparency
 legend.fancybox              : True         # Rounded legend corners
 legend.loc                   : best         # Optimal legend placement
 legend.columnspacing         : 1.5          # Better spacing in multi-column legends
-
 
 # =============================================================================
 # SPECIALIZED PLOT SETTINGS
@@ -59,10 +61,9 @@ legend.columnspacing         : 1.5          # Better spacing in multi-column leg
 image.cmap                   : YlOrBr       # Default colormap for heatmaps/images
 hist.bins                    : sqrt         # Optimal bin calculation for histograms
 
-
 # =============================================================================
 # SAVE SETTINGS
 # =============================================================================
 savefig.dpi                  : 300          # High resolution for saved images
 savefig.format               : png          # High-quality default format
-savefig.transparent          : False        # Transparent background by default
+savefig.transparent          : False        # Solid background by default

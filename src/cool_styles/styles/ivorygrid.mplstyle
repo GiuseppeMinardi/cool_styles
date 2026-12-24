@@ -1,5 +1,5 @@
 # Ivory Grid matplotlib style
-# A dark theme with prominent grid lines and vibrant color accents
+# A dark theme with warm ivory typography, prominent grid lines, and vibrant accents
 
 # =============================================================================
 # FIGURE SETTINGS
@@ -7,26 +7,27 @@
 figure.figsize               : 9.71, 6      # Golden ratio inspired proportions
 figure.dpi                   : 150          # High DPI for crisp rendering
 figure.constrained_layout.use: True         # Automatic layout optimization
+figure.facecolor             : 2D2A32       # Dark slate figure background
 
 # =============================================================================
 # FONT AND TEXT SETTINGS
 # =============================================================================
-font.size                    : medium       # Base font size
-text.color                   : white        # Light text color for readability
-axes.titlecolor              : 2D2A32
-figure.titleweight           : bold  
+font.size                    : 10.0         # Base font size
+text.color                   : F4F1EA       # Warm ivory text color for readability
+axes.titlecolor              : F4F1EA       # Warm ivory title color
+figure.titleweight           : bold
 
 # =============================================================================
 # AXES AND SPINES
 # =============================================================================
-axes.facecolor               : 2D2A32       # Dark background color
-axes.edgecolor               : 2D2A32       # Light edge color
-axes.labelcolor              : 2D2A32       # Light label color
+axes.facecolor               : 2D2A32       # Dark slate axes background
+axes.edgecolor               : C8C4BC       # Soft ivory edge color
+axes.labelcolor              : F4F1EA       # Warm ivory label color
 axes.axisbelow               : True         # Grid lines behind data
 axes.spines.top              : False        # Clean, minimal appearance
 axes.spines.right            : False        # Remove unnecessary chart junk
-xtick.color                  : 2D2A32       # Light tick color
-ytick.color                  : 2D2A32       # Light tick color
+xtick.color                  : D8D4CC       # Soft ivory tick color
+ytick.color                  : D8D4CC       # Soft ivory tick color
 
 # =============================================================================
 # COLOR PALETTE
@@ -43,6 +44,7 @@ lines.linewidth              : 2            # Thicker lines for visibility
 # =============================================================================
 axes.grid                    : True         # Enable grid by default
 axes.grid.which              : both         # Show both major and minor gridlines
+grid.color                   : 6B6875       # Muted slate-ivory gridlines
 grid.linestyle               : dashed       # Dashed gridlines
 grid.alpha                   : 0.5          # Semi-transparent gridlines
 grid.linewidth               : 0.5          # Thin, unobtrusive lines
@@ -50,8 +52,10 @@ grid.linewidth               : 0.5          # Thin, unobtrusive lines
 # =============================================================================
 # LEGEND SETTINGS
 # =============================================================================
-legend.frameon               : True         # No frame around legend
-legend.framealpha            : 0.8          # Legend patch transparency
+legend.frameon               : True         # Draw frame around legend
+legend.facecolor             : 383540       # Slightly elevated dark legend box
+legend.edgecolor             : 6B6875       # Subtle legend border
+legend.framealpha            : 0.85         # Legend patch transparency
 legend.fancybox              : True         # Rounded legend corners
 legend.loc                   : best         # Optimal legend placement
 legend.columnspacing         : 1.5          # Better spacing in multi-column legends
@@ -67,4 +71,4 @@ hist.bins                    : sqrt         # Optimal bin calculation for histog
 # =============================================================================
 savefig.dpi                  : 300          # High resolution for saved images
 savefig.format               : png          # High-quality default format
-savefig.transparent          : False        # Transparent background by default
+savefig.transparent          : False        # Solid background by default

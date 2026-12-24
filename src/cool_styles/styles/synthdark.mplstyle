@@ -1,0 +1,74 @@
+# Synth Dark matplotlib style
+# A vibrant neon-on-obsidian dark theme for presentations and ML visualizations
+
+# =============================================================================
+# FIGURE SETTINGS
+# =============================================================================
+figure.figsize               : 9.71, 6      # Golden ratio inspired proportions
+figure.dpi                   : 150          # High DPI for crisp rendering
+figure.constrained_layout.use: True         # Automatic layout optimization
+figure.facecolor             : 0F1020       # Deep obsidian midnight background
+
+# =============================================================================
+# FONT AND TEXT SETTINGS
+# =============================================================================
+font.size                    : 10.0         # Base font size
+text.color                   : F0F0F8       # Crisp ice-white text
+axes.titlecolor              : F0F0F8       # Crisp ice-white title
+figure.titleweight           : bold
+
+# =============================================================================
+# AXES AND SPINES
+# =============================================================================
+axes.facecolor               : 0F1020       # Deep obsidian axes background
+axes.edgecolor               : 8E92B8       # Muted lavender-slate spine
+axes.labelcolor              : E2E4F6       # Bright cool-white labels
+axes.axisbelow               : True         # Grid lines behind data
+axes.spines.top              : False        # Clean, minimal appearance
+axes.spines.right            : False        # Remove unnecessary chart junk
+xtick.color                  : C4C6E0       # Soft cool-white ticks
+ytick.color                  : C4C6E0       # Soft cool-white ticks
+
+# =============================================================================
+# COLOR PALETTE
+# =============================================================================
+axes.prop_cycle              : cycler('color', ['00F5D4', 'FF4D8D', 'FEE440', '9B5DE5', '00BBF9', 'FF9F1C'])
+
+# =============================================================================
+# GRID SETTINGS
+# =============================================================================
+axes.grid                    : True         # Enable grid by default
+axes.grid.which              : both         # Show both major and minor gridlines
+grid.color                   : 2E3154       # Deep indigo gridlines
+grid.linestyle               : dashed       # Subtle dashed lines
+grid.linewidth               : 0.5          # Thin, unobtrusive lines
+grid.alpha                   : 0.75         # Clear dark-mode gridlines
+
+# =============================================================================
+# LINE SETTINGS
+# =============================================================================
+lines.linewidth              : 2            # Thicker lines for visibility
+
+# =============================================================================
+# LEGEND SETTINGS
+# =============================================================================
+legend.frameon               : True         # Draw frame around legend
+legend.facecolor             : 181A33       # Elevated obsidian legend box
+legend.edgecolor             : 3C406B       # Subtle indigo legend border
+legend.framealpha            : 0.85         # Legend patch transparency
+legend.fancybox              : True         # Rounded legend corners
+legend.loc                   : best         # Optimal legend placement
+legend.columnspacing         : 1.5          # Better spacing in multi-column legends
+
+# =============================================================================
+# SPECIALIZED PLOT SETTINGS
+# =============================================================================
+image.cmap                   : plasma       # Vibrant perceptually uniform colormap
+hist.bins                    : sqrt         # Optimal bin calculation for histograms
+
+# =============================================================================
+# SAVE SETTINGS
+# =============================================================================
+savefig.dpi                  : 300          # High resolution for saved images
+savefig.format               : png          # High-quality default format
+savefig.transparent          : False        # Solid background by default

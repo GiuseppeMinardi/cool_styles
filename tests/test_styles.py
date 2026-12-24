@@ -1,17 +1,18 @@
 from pathlib import Path
 
+import pytest
+
 import matplotlib
 
 matplotlib.use("Agg")  # prevents GUI windows during tests
-import matplotlib.pyplot as plt
 
+import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 
-# Fixing random state for reproducibility
-np.random.seed(42)
-img_path = Path(__file__).parent.parent.joinpath("test_images")
-img_path.mkdir(exist_ok=True)  # make sure folder exists
+import cool_styles
+
+IMG_PATH = Path(__file__).parent.parent.joinpath("test_images")
 
 
 def plot_scatter(ax, prng, nb_samples=100):
@@ -52,13 +53,7 @@ def plot_bar_graphs(ax, prng, min_value=5, max_value=25, nb_samples=5):
 
 
 def plot_colored_circles(ax, prng, nb_samples=15):
-    """
-    Plot circle patches.
-
-    NB: draws a fixed amount of samples, rather than using the length of
-    the color cycle, because different styles may have different numbers
-    of colors.
-    """
+    """Plot circle patches using the active color cycle."""
     for sty_dict, _ in zip(
         plt.rcParams["axes.prop_cycle"](), range(nb_samples), strict=False
     ):
@@ -68,13 +63,10 @@ def plot_colored_circles(ax, prng, nb_samples=15):
             )
         )
     ax.grid(visible=True)
-
-    # Add title for enabling grid
-    plt.title("ax.grid(True)", family="monospace", fontsize="small")
-
+    ax.set_title("ax.grid(True)", family="monospace", fontsize="small")
     ax.set_xlim([-4, 8])
     ax.set_ylim([-5, 6])
-    ax.set_aspect("equal", adjustable="box")  # to plot circles as circles
+    ax.set_aspect("equal", adjustable="box")
     return ax
 
 
@@ -84,7 +76,6 @@ def plot_image_and_patch(ax, prng, size=(20, 20)):
     ax.imshow(values, interpolation="none")
     c = plt.Circle((5, 5), radius=5, label="patch")
     ax.add_patch(c)
-    # Remove ticks
     ax.set_xticks([])
     ax.set_yticks([])
 
@@ -96,7 +87,6 @@ def plot_histograms(ax, prng, nb_samples=10000):
         values = prng.beta(a, b, size=nb_samples)
         ax.hist(values, histtype="stepfilled", bins=30, alpha=0.8, density=True)
 
-    # Add a small annotation.
     ax.annotate(
         "Annotation",
         xy=(0.25, 4.25),
@@ -104,18 +94,17 @@ def plot_histograms(ax, prng, nb_samples=10000):
         textcoords=ax.transAxes,
         va="top",
         ha="right",
-        bbox=dict(boxstyle="round", alpha=0.2),
-        arrowprops=dict(
-            arrowstyle="->", connectionstyle="angle,angleA=-95,angleB=35,rad=10"
-        ),
+        bbox={"boxstyle": "round", "alpha": 0.2},
+        arrowprops={
+            "arrowstyle": "->",
+            "connectionstyle": "angle,angleA=-95,angleB=35,rad=10",
+        },
     )
     return ax
 
 
-def plot_figure(style_label=""):
-    """Setup and plot the demonstration figure with a given style."""
-    # Use a dedicated RandomState instance to draw the same "random" values
-    # across the different figures.
+def plot_figure(style_label: str = ""):
+    """Set up and plot the demonstration figure with a given style."""
     prng = np.random.RandomState(96917002)
 
     fig, axs = plt.subplots(
@@ -137,62 +126,34 @@ def plot_figure(style_label=""):
     plot_histograms(axs[4], prng)
     plot_colored_circles(axs[5], prng)
 
-    # add divider
     rec = Rectangle((1 + 0.025, -2), 0.05, 16, clip_on=False, color="gray")
-
     axs[4].add_artist(rec)
+    return fig
 
 
-def test_forestdark_style():
-    from cool_styles import forestdark
-
-    with plt.style.context(forestdark):
-        plot_figure(style_label="forestdark")
-        plt.savefig(img_path.joinpath("forestdark.png"))
-
-
-def test_charcoal_style():
-    from cool_styles import charcoal
-
-    with plt.style.context(charcoal):
-        plot_figure(style_label="charcoal")
-        plt.savefig(img_path.joinpath("charcoal.png"))
+def generate_preview_images(output_dir: Path = IMG_PATH) -> None:
+    """Render and save preview PNGs for all available styles."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for style_name in cool_styles.available_styles:
+        style_path = getattr(cool_styles, style_name)
+        with plt.style.context(style_path):
+            fig = plot_figure(style_label=style_name)
+            fig.savefig(output_dir.joinpath(f"{style_name}.png"))
+            plt.close(fig)
 
 
-def test_forestlight_style():
-    from cool_styles import forestlight
-
-    with plt.style.context(forestlight):
-        plot_figure(style_label="forestlight")
-        plt.savefig(img_path.joinpath("forestlight.png"))
-
-
-def test_ivorygrid_style():
-    from cool_styles import ivorygrid
-
-    with plt.style.context(ivorygrid):
-        plot_figure(style_label="ivorygrid")
-        plt.savefig(img_path.joinpath("ivorygrid.png"))
+@pytest.mark.parametrize("style_name", cool_styles.available_styles)
+def test_style_renders(style_name: str, tmp_path: Path):
+    """Verify every available style renders a complete demo figure without error."""
+    style_path = getattr(cool_styles, style_name)
+    out_file = tmp_path.joinpath(f"{style_name}.png")
+    with plt.style.context(style_path):
+        fig = plot_figure(style_label=style_name)
+        fig.savefig(out_file)
+        plt.close(fig)
+    assert out_file.is_file()
+    assert out_file.stat().st_size > 0
 
 
-def test_sealight_style():
-    from cool_styles import sealight
-
-    with plt.style.context(sealight):
-        plot_figure(style_label="sealight")
-        plt.savefig(img_path.joinpath("sealight.png"))
-
-
-def test_coastalarvest_style():
-    from cool_styles import coastalarvest
-
-    with plt.style.context(coastalarvest):
-        plot_figure(style_label="coastalarvest")
-        plt.savefig(img_path.joinpath("coastalarvest.png"))
-
-def test_goldenpeachy_style():
-    from cool_styles import goldenpeachy
-
-    with plt.style.context(goldenpeachy):
-        plot_figure(style_label="goldenpeachy")
-        plt.savefig(img_path.joinpath("goldenpeachy.png"))
+if __name__ == "__main__":
+    generate_preview_images()
