@@ -61,11 +61,11 @@ napoleon_google_docstring = False
 autodoc_member_order = "bysource"
 autodoc_typehints = "description"
 
-templates_path = ["_templates"]
+templates_path: list[str] = []
 exclude_patterns: list[str] = []
 
 # -- Options for HTML output -------------------------------------------------
 
 html_theme = "furo"
 html_title = f"{project} {release}"
-html_static_path = ["_static"]
+html_static_path: list[str] = []
